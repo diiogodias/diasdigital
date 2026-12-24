@@ -39,6 +39,10 @@ html {
   color-scheme: dark;
 }
 
+html {
+  overflow-x: clip;
+}
+
 body {
   font-family: var(--font-body);
   background: var(--bg);
@@ -2145,13 +2149,16 @@ a.bento-tile {
     padding: 100px 32px 40px;
     gap: 8px;
     transform: translateX(100%);
-    transition: transform 0.4s var(--ease);
+    visibility: hidden;
+    transition: transform 0.4s var(--ease), visibility 0s linear 0.4s;
     z-index: 1001;
     border-left: 1px solid var(--border);
   }
 
   .nav-links.open {
     transform: translateX(0);
+    visibility: visible;
+    transition: transform 0.4s var(--ease), visibility 0s;
   }
 
   .nav-links a {
